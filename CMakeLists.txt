@@ -8,6 +8,7 @@ include(GNUInstallDirs)
 FetchContent_Declare(
   nlohmann_json
   URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(nlohmann_json)
 
@@ -32,10 +33,13 @@ if(MAKEPAY_BUILD_TESTS)
   add_test(NAME makepay_client_test COMMAND makepay_client_test)
 endif()
 
-install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(TARGETS makepay EXPORT MakePayTargets)
-install(EXPORT MakePayTargets
-  NAMESPACE MakePay::
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/MakePay
-)
+option(MAKEPAY_INSTALL "Install MakePay headers and CMake targets" OFF)
 
+if(MAKEPAY_INSTALL)
+  install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(TARGETS makepay EXPORT MakePayTargets)
+  install(EXPORT MakePayTargets
+    NAMESPACE MakePay::
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/MakePay
+  )
+endif()
